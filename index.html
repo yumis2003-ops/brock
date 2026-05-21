@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="xAIのダークミニマリズムにインスパイアされた、スタイリッシュなブロック崩しゲーム。ボールとブロックの精密な当たり判定と消去処理を体験してください。">
+  <!-- Google Fonts: Geist Mono & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Inter:wght@100..900&display=swap"
+    rel="stylesheet">
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Header with semantic tags -->
+    <header>
+      <div>
+        <h1 class="logo" id="main-title">xBRK <span>// BREAKOUT</span></h1>
+      </div>
+      <div class="status-badge" id="game-status-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">LIVE</span>
+      </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="game-layout">
+      <!-- Game Canvas Container -->
+      <section class="canvas-container" id="canvas-container-section">
+        <!-- Canvas size will be managed by JS for high DPI scaling, but base 800x600 is standard -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+      </section>
+
+      <!-- Sidebar Controls and Stats -->
+      <aside class="sidebar">
+        <!-- Stats Panel -->
+        <div class="panel" id="stats-panel">
+          <h2 class="panel-title">Telemetry</h2>
+
+          <div class="stat-group">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="score-display">0000</span>
+          </div>
+
+          <div class="stat-group">
+            <span class="stat-label">Blocks Remaining</span>
+            <span class="stat-value" id="blocks-display">40</span>
+          </div>
+
+          <div class="stat-group">
+            <span class="stat-label">High Score</span>
+            <span class="stat-value" id="highscore-display">0000</span>
+          </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="panel" id="controls-panel">
+          <h2 class="panel-title">System Controls</h2>
+          <button class="btn btn-primary" id="start-btn">Start Simulation</button>
+          <button class="btn btn-ghost" id="reset-btn">Reset System</button>
+        </div>
+
+        <!-- Navigation / Shortcuts Panel -->
+        <div class="panel" id="shortcuts-panel">
+          <h2 class="panel-title">Input Bindings</h2>
+          <ul class="instructions-list">
+            <li>
+              <span>Move Left</span>
+              <span class="key-badge">A</span>
+            </li>
+            <li>
+              <span>Move Right</span>
+              <span class="key-badge">D</span>
+            </li>
+            <li>
+              <span>Alternative</span>
+              <span class="key-badge">← / →</span>
+            </li>
+            <li>
+              <span>Pause / Resume</span>
+              <span class="key-badge">SPACE</span>
+            </li>
+            <li>
+              <span>Mouse Control</span>
+              <span class="key-badge">Move Mouse</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="game.js"></script>
+</body>
+
+</html>
